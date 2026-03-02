@@ -1,35 +1,34 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import MarketTable from './components/MarketTable';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [coins, setCoins] = useState([]);
+
+  const [search, setSearch] = useState("");
+  useEffect(() => {
+    const getPrices = async () => {
+      const response = await axios.get('https://api.coingecko.com/api/v3/coins/markets?vs_currency=eur');
+      setCoins(response.data);
+    };
+
+    getPrices(); 
+    setInterval(getPrices, 60000);
+  }, []);
+  const findCoins = coins.filter(coin =>
+    coin.name.toLowerCase().includes(search.toLowerCase())
+  );
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="p-10 bg-slate-900 text-white min-h-screen">
+      <input 
+        type="text" 
+        placeholder="Type a coin name..." 
+        className="p-4 rounded-xl text-black w-full mb-10"
+        onChange={(e) => setSearch(e.target.value)}
+      />
 
-export default App
+      <MarketTable coins={findCoins} />
+    </div>
+  );
+}
