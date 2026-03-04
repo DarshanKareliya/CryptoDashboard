@@ -10,7 +10,7 @@ export default function App() {
   useEffect(() => {
     const getPrices = async () => {
       const response = await axios.get(
-        "https://api.coingecko.com/api/v3/coins/markets?vs_currency=eur&order=market_cap_desc&per_page=50&sparkline=true"
+        "https://api.coingecko.com/api/v3/coins/markets?vs_currency=eur&order=market_cap_desc&per_page=50&sparkline=true&price_change_percentage=24h"
       );
       setCoins(response.data);
     };
