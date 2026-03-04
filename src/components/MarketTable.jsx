@@ -1,5 +1,48 @@
-import React from "react";
+import React, { useState } from "react";
+import { Star } from "lucide-react";
 
+const CoinRow = ({ coin }) => {
+  const [isWatched, setIsWatched] = useState(false);
+
+  return (
+    <tr className="border-t border-gray-800 hover:bg-gray-800/50">
+      <td className="p-4 flex items-center gap-3">
+        <img src={coin.image} className="w-6 h-6" alt="" />
+        <span className="font-bold">{coin.name}</span>
+      </td>
+      <td className="p-4 text-right font-mono text-blue-400">
+        €{coin.current_price.toLocaleString()}
+      </td>
+      <td
+        className={`p-4 text-sm font-bold ${
+          coin.price_change_percentage_24h > 0
+            ? "text-green-500"
+            : "text-red-500"
+        }`}
+      >
+        {coin.price_change_percentage_24h?.toFixed(2)}%
+      </td>
+      <td className="p-4 text-center">
+        <div
+          className={`h-1 w-16 mx-auto rounded-full ${
+            coin.price_change_percentage_24h > 0 ? "bg-green-500" : "bg-red-500"
+          }`}
+        ></div>
+        <p className="text-[8px] text-gray-500 mt-1">Live Trend</p>
+      </td>
+      <td className="p-4 text-center">
+        <button onClick={() => setIsWatched(!isWatched)}>
+          <Star
+            size={18}
+            className={
+              isWatched ? "fill-yellow-400 text-yellow-400" : "text-gray-500"
+            }
+          />
+        </button>
+      </td>
+    </tr>
+  );
+};
 export default function MarketTable({ coins }) {
   return (
     <div className="bg-[#1e293b] rounded-2xl overflow-hidden border border-gray-800">
@@ -10,41 +53,12 @@ export default function MarketTable({ coins }) {
             <th className="p-4 text-right">Price (EUR)</th>
             <th className="p-4">24H Change</th>
             <th className="p-4 text-center">7D Trend</th>
+            <th className="p-4 text-center">Watch</th>
           </tr>
         </thead>
         <tbody>
           {coins.map((coin) => (
-            <tr
-              key={coin.id}
-              className="border-t border-gray-800 hover:bg-gray-800/50"
-            >
-              <td className="p-4 flex items-center gap-3">
-                <img src={coin.image} className="w-6 h-6" alt="" />
-                <span className="font-bold">{coin.name}</span>
-              </td>
-              <td className="p-4 text-right font-mono text-blue-400">
-                €{coin.current_price.toLocaleString()}
-              </td>
-              <td
-                className={`p-4 text-sm font-bold ${
-                  coin.price_change_percentage_24h > 0
-                    ? "text-green-500"
-                    : "text-red-500"
-                }`}
-              >
-                {coin.price_change_percentage_24h?.toFixed(2)}%
-              </td>
-              <td className="p-4 text-center">
-                <div
-                  className={`h-1 w-16 mx-auto rounded-full ${
-                    coin.price_change_percentage_24h > 0
-                      ? "bg-green-500"
-                      : "bg-red-500"
-                  }`}
-                ></div>
-                <p className="text-[8px] text-gray-500 mt-1">Live Trend</p>
-              </td>
-            </tr>
+            <CoinRow key={coin.id} coin={coin} />
           ))}
         </tbody>
       </table>
