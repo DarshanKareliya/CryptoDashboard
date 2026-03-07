@@ -1,34 +1,45 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import MarketTable from './components/MarketTable';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import MarketTable from "./components/MarketTable";
 
 export default function App() {
   const [coins, setCoins] = useState([]);
 
   const [search, setSearch] = useState("");
+
   useEffect(() => {
     const getPrices = async () => {
-      const response = await axios.get('https://api.coingecko.com/api/v3/coins/markets?vs_currency=eur');
+      const response = await axios.get(
+        "https://api.coingecko.com/api/v3/coins/markets?vs_currency=eur&order=market_cap_desc&per_page=50&sparkline=true&price_change_percentage=24h"
+      );
       setCoins(response.data);
     };
 
-    getPrices(); 
-    setInterval(getPrices, 60000);
+    getPrices();
+    const interval = setInterval(getPrices, 60000);
+    return () => clearInterval(interval);
   }, []);
-  const findCoins = coins.filter(coin =>
-    coin.name.toLowerCase().includes(search.toLowerCase())
+
+  const findCoins = coins.filter(
+    (coin) =>
+      coin.name.toLowerCase().includes(search.toLowerCase()) ||
+      coin.symbol.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
-    <div className="p-10 bg-slate-900 text-white min-h-screen">
-      <input 
-        type="text" 
-        placeholder="Type a coin name..." 
-        className="p-4 rounded-xl text-black w-full mb-10"
-        onChange={(e) => setSearch(e.target.value)}
-      />
+    <div className="min-h-screen bg-[#0f172a] text-white p-8">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-2xl font-bold mb-6 text-blue-500">Crypto Dash</h1>
 
-      <MarketTable coins={findCoins} />
+        <input
+          type="text"
+          placeholder="Search by name..."
+          className="w-full bg-[#1e293b] p-4 rounded-xl mb-8 outline-none ring-2 ring-blue-900 focus:ring-blue-500 text-white"
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <MarketTable coins={findCoins} />
+      </div>
     </div>
   );
 }
