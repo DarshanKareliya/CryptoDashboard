@@ -1,11 +1,13 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { AppContext } from "../context/AppContext";
 
 const CoinRow = ({ coin, onCoinClick }) => {
   const [isWatched, setIsWatched] = useState(false);
-
+  const {user, toggleWatchlist}=useContext(AppContext)
   const navigate = useNavigate();
+  const isInWatchlist = user?.watch_list?.includes(coin.id);
 
   return (
     <tr className="border-t border-gray-800 hover:bg-gray-800/50">
@@ -41,11 +43,21 @@ const CoinRow = ({ coin, onCoinClick }) => {
         <p className="text-[8px] text-gray-500 mt-1">Live Trend</p>
       </td>
       <td className="p-4 text-center">
-        <button onClick={() => setIsWatched(!isWatched)}>
+        <button 
+          onClick={() => {
+            if (user) {
+              toggleWatchlist(coin.id);
+            } else {
+              alert("Please login to add to watchlist!");
+            }
+          }}
+        >
           <Star
             size={18}
             className={
-              isWatched ? "fill-yellow-400 text-yellow-400" : "text-gray-500"
+              isInWatchlist 
+                ? "fill-yellow-400 text-yellow-400" 
+                : "text-gray-500 hover:text-gray-300"
             }
           />
         </button>
