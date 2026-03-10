@@ -1,11 +1,11 @@
 import React, { useContext, useState } from "react";
-import { Star } from "lucide-react";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
 
 const CoinRow = ({ coin, onCoinClick }) => {
   const [isWatched, setIsWatched] = useState(false);
-  const {user, toggleWatchlist}=useContext(AppContext)
+  const { user, toggleWatchlist } = useContext(AppContext);
   const navigate = useNavigate();
   const isInWatchlist = user?.watch_list?.includes(coin.id);
 
@@ -43,7 +43,7 @@ const CoinRow = ({ coin, onCoinClick }) => {
         <p className="text-[8px] text-gray-500 mt-1">Live Trend</p>
       </td>
       <td className="p-4 text-center">
-        <button 
+        <button
           onClick={() => {
             if (user) {
               toggleWatchlist(coin.id);
@@ -55,8 +55,8 @@ const CoinRow = ({ coin, onCoinClick }) => {
           <Star
             size={18}
             className={
-              isInWatchlist 
-                ? "fill-yellow-400 text-yellow-400" 
+              isInWatchlist
+                ? "fill-yellow-400 text-yellow-400"
                 : "text-gray-500 hover:text-gray-300"
             }
           />
@@ -66,25 +66,56 @@ const CoinRow = ({ coin, onCoinClick }) => {
   );
 };
 export default function MarketTable({ coins, onCoinClick }) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const coinsPerPage = 10;
+  const indexOfLastCoin = currentPage * coinsPerPage;
+  const indexOfFirstCoin = indexOfLastCoin - coinsPerPage;
+  const currentCoins = coins.slice(indexOfFirstCoin, indexOfLastCoin);
+  const totalPages = Math.ceil(coins.length / coinsPerPage);
+
   if (!coins) return <div className="text-white p-4">Loading coins...</div>;
+
   return (
-    <div className="bg-[#1e293b] rounded-2xl overflow-hidden border border-gray-800">
-      <table className="w-full text-left">
-        <thead className="bg-gray-800 text-xs text-gray-400 uppercase">
-          <tr>
-            <th className="p-4">Coin</th>
-            <th className="p-4 text-right">Price (EUR)</th>
-            <th className="p-4">24H Change</th>
-            <th className="p-4 text-center">7D Trend</th>
-            <th className="p-4 text-center">Watch</th>
-          </tr>
-        </thead>
-        <tbody>
-          {coins.map((coin) => (
-            <CoinRow key={coin.id} coin={coin} onCoinClick={onCoinClick} />
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <div className="bg-[#1e293b] rounded-2xl overflow-hidden border border-gray-800">
+        <table className="w-full text-left">
+          <thead className="bg-gray-800 text-xs text-gray-400 uppercase">
+            <tr>
+              <th className="p-4">Coin</th>
+              <th className="p-4 text-right">Price (EUR)</th>
+              <th className="p-4">24H Change</th>
+              <th className="p-4 text-center">7D Trend</th>
+              <th className="p-4 text-center">Watch</th>
+            </tr>
+          </thead>
+          <tbody>
+            {currentCoins.map((coin) => (
+              <CoinRow key={coin.id} coin={coin} onCoinClick={onCoinClick} />
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="flex items-center justify-center gap-4 py-4">
+        <button
+          disabled={currentPage === 1}
+          onClick={() => setCurrentPage((prev) => prev - 1)}
+          className="p-2 rounded-lg bg-gray-800 text-white disabled:opacity-30 hover:bg-gray-700 transition-colors"
+        >
+          <ChevronLeft size={20} />
+        </button>
+
+        <span className="text-sm font-medium text-gray-400">
+          Page <span className="text-white">{currentPage}</span> of {totalPages}
+        </span>
+
+        <button
+          disabled={currentPage === totalPages}
+          onClick={() => setCurrentPage((prev) => prev + 1)}
+          className="p-2 rounded-lg bg-gray-800 text-white disabled:opacity-30 hover:bg-gray-700 transition-colors"
+        >
+          <ChevronRight size={20} />
+        </button>
+      </div>
+    </>
   );
 }
