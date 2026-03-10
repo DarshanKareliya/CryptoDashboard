@@ -3,14 +3,15 @@ import axios from "axios";
 import MarketTable from "./components/MarketTable";
 import AlertSidebar from "./components/AlertSidebar";
 import Navbar from "./components/Navbar";
-import Navbar from "./components/Navbar";
 import SearchBar from "./components/Searchbar";
+import CoinDetail from "./components/CoinDetails";
 import { Route, Routes } from "react-router-dom";
 import Dashboard from "./components/Dashboard";
 
 export default function App() {
   const [coins, setCoins] = useState([]);
   const [search, setSearch] = useState("");
+  const [selectedCoin, setSelectedCoin] = useState(null);
 
   useEffect(() => {
     const getPrices = async () => {
@@ -25,7 +26,7 @@ export default function App() {
     };
 
     getPrices();
-    const interval = setInterval(getPrices, 60000);
+    const interval = setInterval(getPrices, 120000);
     return () => clearInterval(interval);
   }, []);
 

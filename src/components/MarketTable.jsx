@@ -1,18 +1,28 @@
 import React, { useState } from "react";
 import { Star } from "lucide-react";
 
-const CoinRow = ({ coin }) => {
+const CoinRow = ({ coin, onCoinClick }) => {
   const [isWatched, setIsWatched] = useState(false);
 
   return (
     <tr className="border-t border-gray-800 hover:bg-gray-800/50">
       <td className="p-4 flex items-center gap-3">
         <img src={coin.image} className="w-6 h-6" alt="" />
-        <span className="font-bold">{coin.name}</span>
+        <button
+          onClick={() => onCoinClick(coin)}
+          className="font-bold hover:text-blue-500 hover:underline transition-all"
+        >
+          {coin.name}
+        </button>
       </td>
       <td className="p-4 text-right font-mono text-blue-400">
         €{coin.current_price.toLocaleString()}
       </td>
+      {/* <td className="p-4 flex items-center gap-3">
+        <img src={coin.image} className="w-6 h-6" alt="" />
+        <span className="font-bold">{coin.name}</span>
+      </td>
+      */}
       <td
         className={`p-4 text-sm font-bold ${
           coin.price_change_percentage_24h > 0
@@ -43,7 +53,8 @@ const CoinRow = ({ coin }) => {
     </tr>
   );
 };
-export default function MarketTable({ coins }) {
+export default function MarketTable({ coins, onCoinClick }) {
+  if (!coins) return <div className="text-white p-4">Loading coins...</div>;
   return (
     <div className="bg-[#1e293b] rounded-2xl overflow-hidden border border-gray-800">
       <table className="w-full text-left">
@@ -58,7 +69,7 @@ export default function MarketTable({ coins }) {
         </thead>
         <tbody>
           {coins.map((coin) => (
-            <CoinRow key={coin.id} coin={coin} />
+            <CoinRow key={coin.id} coin={coin} onCoinClick={onCoinClick} />
           ))}
         </tbody>
       </table>
