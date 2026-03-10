@@ -43,7 +43,6 @@ export default function App() {
         <SearchBar />
         <Routes>
           <Route path="/" element={<Dashboard coins={coins} />} />
-          <Route path="/coins" element={<MarketTable coins={findCoins} />} />
           <Route
             path="/coins/:id"
             element={<CoinDetails coin={selectedCoin} />}

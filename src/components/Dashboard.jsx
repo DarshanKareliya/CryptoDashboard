@@ -4,6 +4,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid
 } from 'recharts';
 import { AppContext } from '../context/AppContext';
+import MarketTable from './MarketTable';
 
 export default function Dashboard({ coins }) {
 
@@ -83,6 +84,8 @@ export default function Dashboard({ coins }) {
           </ResponsiveContainer>
         </div>
       </div>
+
+      <MarketTable coins={coins}/>
 
       
 
