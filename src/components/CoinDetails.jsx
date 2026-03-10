@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import React, { useEffect, useState, useContext } from "react";
+import { X, Star } from "lucide-react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { AppContext } from "../context/AppContext";
 import { Line } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -27,9 +28,11 @@ ChartJS.register(
 export default function CoinDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { user, toggleWatchlist } = useContext(AppContext);
   const [coin, setCoin] = useState(null);
   const [chartData, setChartData] = useState(null);
   const [days, setDays] = useState("7");
+  const isFavorite = user?.watch_list?.includes(id);
 
   useEffect(() => {
     const fetchCoinData = async () => {
@@ -126,17 +129,28 @@ export default function CoinDetails() {
 
           <div className="bg-[#1e293b] rounded-3xl p-8 border border-gray-700 shadow-2xl">
             <div className="flex items-center gap-4 mb-8">
-              <img
-                src={coin.image.large}
-                className="w-16 h-16"
-                alt={coin.name}
-              />
-              <div>
-                <h2 className="text-3xl font-bold">{coin.name}</h2>
-                <p className="text-gray-400 uppercase font-mono">
-                  {coin.symbol}
-                </p>
+              <div className="flex items-center gap-4">
+                <img
+                  src={coin.image.large}
+                  className="w-16 h-16"
+                  alt={coin.name}
+                />
+                <div>
+                  <h2 className="text-3xl font-bold">{coin.name}</h2>
+                  <p className="text-gray-400 uppercase font-mono">
+                    {coin.symbol}
+                  </p>
+                </div>
               </div>
+              <button 
+                onClick={() => user ? toggleWatchlist(id) : alert("Please login to add to watchlist!")}
+                className="p-3 rounded-2xl bg-[#0f172a] border border-gray-700 hover:border-blue-500 transition-all"
+              >
+                <Star 
+                  size={24} 
+                  className={isFavorite ? "fill-yellow-400 text-yellow-400" : "text-gray-500"} 
+                />
+              </button>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
