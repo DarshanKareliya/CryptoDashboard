@@ -3,7 +3,9 @@ import { Bell } from "lucide-react";
 import { AppContext } from "../context/AppContext";
 
 export default function Watchlist({ coins }) {
-  const { user, watchlist } = useContext(AppContext);
+  const { user } = useContext(AppContext);
+
+  const watchlist = user?.watch_list || [];
 
   if (!user) {
     return (

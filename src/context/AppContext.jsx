@@ -4,7 +4,10 @@ import axios from 'axios';
 export const AppContext = createContext();
 
 export const AppProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
+    const [user, setUser] = useState(() => {
+        const savedUser = localStorage.getItem("user");
+        return savedUser ? JSON.parse(savedUser) : null;
+    });
     const [darkMode, setDarkMode] = useState(true);
 
     const login = async (email, password) => {
@@ -22,7 +25,7 @@ export const AppProvider = ({ children }) => {
                 }
 
                 setUser(foundUser);
-                // localStorage.setItem("user", JSON.stringify(foundUser));
+                localStorage.setItem("user", JSON.stringify(foundUser));
                 return { success: true };
             }
             alert("Invalid email or password");
@@ -35,7 +38,7 @@ export const AppProvider = ({ children }) => {
 
     const logout = () => {
         setUser(null);
-        // localStorage.removeItem("user");
+        localStorage.removeItem("user");
     }
 
     const toggleWatchlist = async (coinId) => {
