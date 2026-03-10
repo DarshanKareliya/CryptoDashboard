@@ -38,7 +38,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0f172a] text-white p-8">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <Navbar />
         <SearchBar />
         <Routes>
