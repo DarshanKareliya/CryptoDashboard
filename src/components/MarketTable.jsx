@@ -1,15 +1,20 @@
 import React, { useState } from "react";
 import { Star } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const CoinRow = ({ coin, onCoinClick }) => {
   const [isWatched, setIsWatched] = useState(false);
+
+  const navigate = useNavigate();
 
   return (
     <tr className="border-t border-gray-800 hover:bg-gray-800/50">
       <td className="p-4 flex items-center gap-3">
         <img src={coin.image} className="w-6 h-6" alt="" />
         <button
-          onClick={() => onCoinClick(coin)}
+          onClick={() => {
+            navigate(`/coins/${coin.id}`);
+          }}
           className="font-bold hover:text-blue-500 hover:underline transition-all"
         >
           {coin.name}
@@ -18,11 +23,6 @@ const CoinRow = ({ coin, onCoinClick }) => {
       <td className="p-4 text-right font-mono text-blue-400">
         €{coin.current_price.toLocaleString()}
       </td>
-      {/* <td className="p-4 flex items-center gap-3">
-        <img src={coin.image} className="w-6 h-6" alt="" />
-        <span className="font-bold">{coin.name}</span>
-      </td>
-      */}
       <td
         className={`p-4 text-sm font-bold ${
           coin.price_change_percentage_24h > 0

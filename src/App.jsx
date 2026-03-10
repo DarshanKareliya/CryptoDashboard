@@ -4,7 +4,7 @@ import MarketTable from "./components/MarketTable";
 import AlertSidebar from "./components/AlertSidebar";
 import Navbar from "./components/Navbar";
 import SearchBar from "./components/Searchbar";
-import CoinDetail from "./components/CoinDetails";
+import CoinDetails from "./components/CoinDetails";
 import { Route, Routes } from "react-router-dom";
 import Dashboard from "./components/Dashboard";
 
@@ -44,8 +44,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Dashboard coins={coins} />} />
           <Route path="/coins" element={<MarketTable coins={findCoins} />} />
-          {/* <Route path="/coins/:id" element={<CoinDetails coin={selectedCoin} />} /> */}
-
+          <Route
+            path="/coins/:id"
+            element={<CoinDetails coin={selectedCoin} />}
+          />
         </Routes>
       </div>
     </div>

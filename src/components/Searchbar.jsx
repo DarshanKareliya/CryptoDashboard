@@ -52,7 +52,7 @@ const SearchBar = () => {
     }, [query]);
 
     return (
-        <div className="relative w-full" ref={dropdownRef}>
+        <div className="relative w-full mb-8" ref={dropdownRef}>
 
             <input
                 type="text"
