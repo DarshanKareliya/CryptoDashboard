@@ -50,6 +50,9 @@ export default function App() {
           />
         </Routes>
       </div>
+      <div>
+        <AlertSidebar coins={coins}/>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 const SearchBar = () => {
     const [query, setQuery] = useState("");
@@ -6,7 +7,7 @@ const SearchBar = () => {
     const [loading, setLoading] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef(null);
-
+    const navigate = useNavigate()
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -78,9 +79,9 @@ const SearchBar = () => {
                             className="flex items-center px-4 py-3 hover:bg-gray-100 cursor-pointer transition-colors"
                             onClick={() => {
                                 console.log("Selected:", coin.id);
-                                // navigate(`/coin/${coin.id}`);
                                 setIsOpen(false);
                                 setQuery("");
+                                navigate(`/coins/${coin.id}`);
                             }}
                         >
                             <img

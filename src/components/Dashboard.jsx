@@ -1,10 +1,13 @@
-import React from 'react';
+import React,{ useContext }  from 'react';
 import { 
   PieChart, Pie, Cell, Tooltip as RechartsTooltip, ResponsiveContainer,
   BarChart, Bar, XAxis, YAxis, CartesianGrid
 } from 'recharts';
+import { AppContext } from '../context/AppContext';
 
 export default function Dashboard({ coins }) {
+
+  const { user } = useContext(AppContext);
   if (!coins || coins.length === 0) return null;
 
   // 1. Prepare Data for Market Dominance (Top 5 coins by Market Cap)
@@ -80,6 +83,8 @@ export default function Dashboard({ coins }) {
           </ResponsiveContainer>
         </div>
       </div>
+
+      
 
     </div>
   );

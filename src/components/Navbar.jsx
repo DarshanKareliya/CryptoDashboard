@@ -1,6 +1,7 @@
-import  { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { TrendingUp, Sun, Moon, LogOut } from "lucide-react";
 import { AppContext } from "../context/AppContext";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const { darkMode, setDarkMode, user, login, logout } = useContext(AppContext);
@@ -18,9 +19,20 @@ export default function Navbar() {
   return (
     <nav className="flex justify-between items-center p-4 bg-white dark:bg-[#1e293b] rounded-2xl shadow-sm border dark:border-gray-700 mb-6 transition-colors">
 
-      <div className="flex items-center gap-2 text-2xl font-bold text-blue-500">
-        <TrendingUp size={28} /> <span>CryptoDash</span>
+      <div className="flex items-center gap-8">
+        <Link to="/" className="flex items-center gap-2 text-2xl font-bold text-blue-500">
+          <TrendingUp size={28} /> <span>CryptoDash</span>
+        </Link>
+        <div className="hidden sm:flex items-center gap-4">
+          <Link
+            to="/coins"
+            className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-semibold transition-colors"
+          >
+            Coins
+          </Link>
+        </div>
       </div>
+
 
       <div className="flex items-center gap-4">
         <button
