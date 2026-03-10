@@ -9,11 +9,21 @@
       "status": "Active",
       "last_login": "2026-02-24T10:30:00Z",
       "watch_list": [
-        "tether",
-        "binancecoin",
-        "ripple",
-        "usd-coin",
-        "bitcoin"
+        "ethereum",
+        "tether"
+      ],
+      "alerts": [
+        {
+          "id": "1773174043941",
+          "userId": "1",
+          "coinId": "bitcoin",
+          "coinName": "Bitcoin",
+          "coinSymbol": "BTC",
+          "currency": "eur",
+          "targetPrice": 800,
+          "condition": "above",
+          "triggered": true
+        }
       ]
     },
     {
@@ -52,5 +62,41 @@
       "status": "Active",
       "last_login": "2026-02-26T09:00:00Z"
     }
-  ]
+  ],
+  "alerts": [
+    {
+      "id": "4bf5",
+      "userId": "1",
+      "coinId": "bitcoin",
+      "coinName": "Bitcoin",
+      "coinSymbol": "BTC",
+      "currency": "eur",
+      "targetPrice": 602766,
+      "condition": "above",
+      "triggered": false
+    },
+    {
+      "id": "cd54",
+      "userId": "1",
+      "coinId": "bitcoin",
+      "coinName": "Bitcoin",
+      "coinSymbol": "BTC",
+      "currency": "eur",
+      "targetPrice": 9999999,
+      "condition": "above",
+      "triggered": false
+    },
+    {
+      "id": "a573",
+      "userId": "1",
+      "coinId": "bitcoin",
+      "coinName": "Bitcoin",
+      "coinSymbol": "BTC",
+      "currency": "eur",
+      "targetPrice": 2000000,
+      "condition": "below",
+      "triggered": false
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

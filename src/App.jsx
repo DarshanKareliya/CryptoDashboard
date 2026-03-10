@@ -3,7 +3,6 @@ import axios from "axios";
 import MarketTable from "./components/MarketTable";
 import AlertSidebar from "./components/AlertSidebar";
 import Navbar from "./components/Navbar";
-import Navbar from "./components/Navbar";
 import SearchBar from "./components/Searchbar";
 import { Route, Routes } from "react-router-dom";
 import Dashboard from "./components/Dashboard";
@@ -37,15 +36,23 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0f172a] text-white p-8">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <Navbar />
-        <SearchBar />
-        <Routes>
-          <Route path="/" element={<Dashboard coins={coins} />} />
-          <Route path="/coins" element={<MarketTable coins={findCoins} />} />
-          {/* <Route path="/coins/:id" element={<CoinDetails coin={selectedCoin} />} /> */}
 
-        </Routes>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-6">
+          <div className="lg:col-span-2 space-y-6">
+            <SearchBar search={search} setSearch={setSearch} />
+
+            <Routes>
+              <Route path="/" element={<Dashboard coins={coins} />} />
+              <Route path="/coins" element={<MarketTable coins={findCoins} />} />
+            </Routes>
+          </div>
+
+          <div>
+            <AlertSidebar coins={coins} />
+          </div>
+        </div>
       </div>
     </div>
   );

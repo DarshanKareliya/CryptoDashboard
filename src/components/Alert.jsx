@@ -1,0 +1,243 @@
+import React, { useContext, useEffect, useMemo, useState } from "react";
+import axios from "axios";
+import { Bell, Trash2 } from "lucide-react";
+import Popup from "./Popup";
+import { AppContext } from "../context/AppContext";
+
+export default function Alert({ coins }) {
+  const { user } = useContext(AppContext);
+
+  const fiatCurrencies = ["eur", "usd", "gbp", "inr", "jpy"];
+
+  const availableCoins = useMemo(() => {
+    return coins.map((coin) => ({
+      id: coin.id,
+      name: coin.name,
+      symbol: coin.symbol?.toUpperCase(),
+    }));
+  }, [coins]);
+
+  const [selectedCoin, setSelectedCoin] = useState("bitcoin");
+  const [selectedCurrency, setSelectedCurrency] = useState("eur");
+  const [targetPrice, setTargetPrice] = useState("");
+  const [condition, setCondition] = useState("above");
+
+  const [alerts, setAlerts] = useState([]);
+  const [popupOpen, setPopupOpen] = useState(false);
+  const [popupMessage, setPopupMessage] = useState("");
+
+  useEffect(() => {
+    if (!user) {
+      setAlerts([]);
+      return;
+    }
+
+    setAlerts(user.alerts || []);
+  }, [user]);
+
+  const saveAlertsToUser = async (updatedAlerts) => {
+    if (!user) return;
+
+    try {
+      await axios.patch(`http://localhost:3001/users/${user.id}`, {
+        alerts: updatedAlerts,
+      });
+      setAlerts(updatedAlerts);
+    } catch (error) {
+      console.error("Failed to save alerts:", error);
+    }
+  };
+
+  const handleCreateAlert = async () => {
+    if (!user) {
+      alert("Please login to create alerts");
+      return;
+    }
+
+    if (!targetPrice || Number(targetPrice) <= 0) {
+      alert("Please enter a valid target price");
+      return;
+    }
+
+    const coinData = coins.find((coin) => coin.id === selectedCoin);
+
+    const newAlert = {
+      id: Date.now().toString(),
+      userId: user.id,
+      coinId: selectedCoin,
+      coinName: coinData?.name || selectedCoin,
+      coinSymbol: coinData?.symbol?.toUpperCase() || "",
+      currency: selectedCurrency,
+      targetPrice: Number(targetPrice),
+      condition,
+      triggered: false,
+    };
+
+    const updatedAlerts = [...alerts, newAlert];
+    await saveAlertsToUser(updatedAlerts);
+    setTargetPrice("");
+  };
+
+  const handleDeleteAlert = async (id) => {
+    const updatedAlerts = alerts.filter((alert) => alert.id !== id);
+    await saveAlertsToUser(updatedAlerts);
+  };
+
+  useEffect(() => {
+    if (alerts.length === 0) return;
+
+    const checkAlerts = async () => {
+      for (const alert of alerts) {
+        if (alert.triggered) continue;
+
+        try {
+          const res = await axios.get(
+            `https://api.coingecko.com/api/v3/simple/price?ids=${alert.coinId}&vs_currencies=${alert.currency}`
+          );
+
+          const currentPrice = res.data[alert.coinId]?.[alert.currency];
+          if (currentPrice == null) continue;
+
+          const shouldTrigger =
+            alert.condition === "above"
+              ? currentPrice >= alert.targetPrice
+              : currentPrice <= alert.targetPrice;
+
+          if (shouldTrigger) {
+            setPopupMessage(
+              `${alert.coinName} (${alert.coinSymbol}) is now ${currentPrice} ${alert.currency.toUpperCase()}, which is ${alert.condition} your target of ${alert.targetPrice} ${alert.currency.toUpperCase()}.`
+            );
+            setPopupOpen(true);
+
+            const updatedAlerts = alerts.map((item) =>
+              item.id === alert.id ? { ...item, triggered: true } : item
+            );
+
+            await saveAlertsToUser(updatedAlerts);
+          }
+        } catch (error) {
+          console.error("Error checking alert:", error);
+        }
+      }
+    };
+
+    checkAlerts();
+    const interval = setInterval(checkAlerts, 15000);
+
+    return () => clearInterval(interval);
+  }, [alerts]);
+
+  if (!user) {
+    return (
+      <div className="p-6 bg-[#1e293b] rounded-2xl border border-gray-800 shadow-sm">
+        <h3 className="font-bold flex text-white items-center gap-2 mb-4">
+          <Bell size={18} className="text-red-400" />
+          Price Alerts
+        </h3>
+        <p className="text-sm text-gray-500">Login to create and manage alerts.</p>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div className="p-6 bg-[#1e293b] rounded-2xl border border-gray-800 shadow-sm">
+        <h3 className="font-bold flex text-white items-center gap-2 mb-4">
+          <Bell size={18} className="text-red-400" />
+          Price Alerts
+        </h3>
+
+        <div className="space-y-3">
+          <select
+            value={selectedCoin}
+            onChange={(e) => setSelectedCoin(e.target.value)}
+            className="w-full p-3 rounded-lg bg-[#0f172a] text-white border border-gray-700"
+          >
+            {availableCoins.map((coin) => (
+              <option key={coin.id} value={coin.id}>
+                {coin.name} ({coin.symbol})
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={selectedCurrency}
+            onChange={(e) => setSelectedCurrency(e.target.value)}
+            className="w-full p-3 rounded-lg bg-[#0f172a] text-white border border-gray-700"
+          >
+            {fiatCurrencies.map((cur) => (
+              <option key={cur} value={cur}>
+                {cur.toUpperCase()}
+              </option>
+            ))}
+          </select>
+
+          <input
+            type="number"
+            value={targetPrice}
+            onChange={(e) => setTargetPrice(e.target.value)}
+            placeholder="Enter target price"
+            className="w-full p-3 rounded-lg bg-[#0f172a] text-white border border-gray-700"
+          />
+
+          <select
+            value={condition}
+            onChange={(e) => setCondition(e.target.value)}
+            className="w-full p-3 rounded-lg bg-[#0f172a] text-white border border-gray-700"
+          >
+            <option value="above">Above</option>
+            <option value="below">Below</option>
+          </select>
+
+          <button
+            type="button"
+            onClick={handleCreateAlert}
+            className="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-lg transition"
+          >
+            Create Alert
+          </button>
+        </div>
+
+        <div className="mt-6 space-y-2">
+          {alerts.length === 0 ? (
+            <p className="text-sm text-gray-500">No alerts created yet.</p>
+          ) : (
+            alerts.map((alert) => (
+              <div
+                key={alert.id}
+                className="bg-[#0f172a] border border-gray-700 rounded-lg p-3 flex justify-between items-center"
+              >
+                <div className="text-xs text-gray-300">
+                  <p className="font-bold">
+                    {alert.coinName} ({alert.coinSymbol})
+                  </p>
+                  <p>
+                    {alert.condition === "above" ? "Above" : "Below"}{" "}
+                    {alert.targetPrice} {alert.currency.toUpperCase()}
+                  </p>
+                  {alert.triggered && (
+                    <p className="text-red-400 mt-1">Triggered</p>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleDeleteAlert(alert.id)}
+                  className="text-red-400 hover:text-red-300"
+                >
+                  <Trash2 size={16} />
+                </button>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      <Popup
+        isOpen={popupOpen}
+        message={popupMessage}
+        onClose={() => setPopupOpen(false)}
+      />
+    </>
+  );
+}
