@@ -29,6 +29,7 @@ export default function Navbar() {
 
       <div className="flex items-center gap-4">
         <button
+          data-testid="theme-toggle"
           onClick={() => setDarkMode(!darkMode)}
           className="p-2 rounded-lg bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
         >
