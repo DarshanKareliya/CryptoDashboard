@@ -23,14 +23,14 @@ export default function Navbar() {
         <Link to="/" className="flex items-center gap-2 text-2xl font-bold text-blue-500">
           <TrendingUp size={28} /> <span>CryptoDash</span>
         </Link>
-        <div className="hidden sm:flex items-center gap-4">
+        {/* <div className="hidden sm:flex items-center gap-4">
           <Link
             to="/coins"
             className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-semibold transition-colors"
           >
             Coins
           </Link>
-        </div>
+        </div> */}
       </div>
 
 

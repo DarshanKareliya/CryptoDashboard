@@ -10,10 +10,11 @@ export default function Alert({ coins }) {
   const fiatCurrencies = ["eur", "usd", "gbp", "inr", "jpy"];
 
   const availableCoins = useMemo(() => {
+    if (!coins || coins.length === 0) return [];
     return coins.map((coin) => ({
-      id: coin.id,
-      name: coin.name,
-      symbol: coin.symbol?.toUpperCase(),
+      id: coin.id || "",
+      name: coin.name || "Unknown",
+      symbol: coin.symbol?.toUpperCase() || "",
     }));
   }, [coins]);
 
@@ -27,13 +28,10 @@ export default function Alert({ coins }) {
   const [popupMessage, setPopupMessage] = useState("");
 
   useEffect(() => {
-    if (!user) {
-      setAlerts([]);
-      return;
+    if (coins && coins.length > 0 && !selectedCoin) {
+      setSelectedCoin(coins[0].id);
     }
-
-    setAlerts(user.alerts || []);
-  }, [user]);
+  }, [coins]);
 
   const saveAlertsToUser = async (updatedAlerts) => {
     if (!user) return;
@@ -105,7 +103,13 @@ export default function Alert({ coins }) {
 
           if (shouldTrigger) {
             setPopupMessage(
-              `${alert.coinName} (${alert.coinSymbol}) is now ${currentPrice} ${alert.currency.toUpperCase()}, which is ${alert.condition} your target of ${alert.targetPrice} ${alert.currency.toUpperCase()}.`
+              `${alert.coinName} (${
+                alert.coinSymbol
+              }) is now ${currentPrice} ${alert.currency.toUpperCase()}, which is ${
+                alert.condition
+              } your target of ${
+                alert.targetPrice
+              } ${alert.currency.toUpperCase()}.`
             );
             setPopupOpen(true);
 
@@ -134,7 +138,9 @@ export default function Alert({ coins }) {
           <Bell size={18} className="text-red-400" />
           Price Alerts
         </h3>
-        <p className="text-sm text-gray-500">Login to create and manage alerts.</p>
+        <p className="text-sm text-gray-500">
+          Login to create and manage alerts.
+        </p>
       </div>
     );
   }
