@@ -24,18 +24,17 @@ import QuickConverter from "./QuickConverter";
 import PriceAlerts from "./Alert";
 
 export default function Dashboard({ coins }) {
-  const { user } = useContext(AppContext);
+  const { user, darkMode } = useContext(AppContext);
 
   if (!coins || coins.length === 0)
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="animate-pulse text-blue-400 font-bold tracking-widest uppercase">
+        <div className="animate-pulse text-blue-600 dark:text-blue-400 font-bold tracking-widest uppercase">
           Syncing Terminal...
         </div>
       </div>
     );
 
-  // Data for Guest Charts
   const top5MarketCap = coins.slice(0, 5).map((coin) => ({
     name: coin.name,
     value: coin.market_cap,
@@ -53,11 +52,18 @@ export default function Dashboard({ coins }) {
       change: parseFloat(coin.price_change_percentage_24h?.toFixed(2) || 0),
     }));
 
+  const tooltipStyle = {
+    borderRadius: "16px",
+    backgroundColor: darkMode ? "#0f172a" : "#ffffff",
+    color: darkMode ? "#ffffff" : "#000000",
+    border: darkMode ? "none" : "1px solid #e5e7eb",
+  };
+
   return (
     <div className="max-w-400 mx-auto space-y-8 pb-20 px-6">
       {!user && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-6">
-          <div className="bg-[#1e293b]/40 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/5 shadow-2xl">
+          <div className="bg-white dark:bg-[#1e293b]/40 backdrop-blur-md p-8 rounded-[2.5rem] border border-gray-200 dark:border-white/5 shadow-xl transition-colors">
             <h3 className="text-xs font-black text-gray-500 uppercase tracking-widest mb-6 flex items-center gap-2">
               <TrendingUp size={16} /> Market Dominance
             </h3>
@@ -79,19 +85,13 @@ export default function Dashboard({ coins }) {
                       />
                     ))}
                   </Pie>
-                  <RechartsTooltip
-                    contentStyle={{
-                      borderRadius: "16px",
-                      backgroundColor: "#0f172a",
-                      border: "none",
-                    }}
-                  />
+                  <RechartsTooltip contentStyle={tooltipStyle} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="bg-[#1e293b]/40 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/5 shadow-2xl">
+          <div className="bg-white dark:bg-[#1e293b]/40 backdrop-blur-md p-8 rounded-[2.5rem] border border-gray-200 dark:border-white/5 shadow-xl transition-colors">
             <h3 className="text-xs font-black text-gray-500 uppercase tracking-widest mb-6">
               Top Gainers (24h)
             </h3>
@@ -102,17 +102,10 @@ export default function Dashboard({ coins }) {
                     dataKey="name"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: "#4b5563", fontSize: 12 }}
+                    tick={{ fill: "#6b7280", fontSize: 12 }}
                   />
                   <Bar dataKey="change" fill="#3b82f6" radius={[8, 8, 0, 0]} />
-                  <RechartsTooltip
-                    cursor={{ fill: "transparent" }}
-                    contentStyle={{
-                      borderRadius: "16px",
-                      backgroundColor: "#0f172a",
-                      border: "none",
-                    }}
-                  />
+                  <RechartsTooltip cursor={{ fill: "transparent" }} contentStyle={tooltipStyle} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -121,20 +114,17 @@ export default function Dashboard({ coins }) {
       )}
 
       <div className="flex flex-col lg:flex-row gap-8 items-start">
-        {/*  MARKET TABLE */}
         <div className="w-full lg:w-[70%] space-y-6">
-          <div className="bg-[#1e293b]/20 rounded-[3rem] border border-white/5 p-6 shadow-2xl backdrop-blur-sm overflow-hidden">
+          <div className="bg-white dark:bg-[#1e293b]/20 rounded-[3rem] border border-gray-200 dark:border-white/5 p-6 shadow-xl backdrop-blur-sm overflow-hidden transition-colors">
             <MarketTable coins={coins} />
           </div>
         </div>
 
-        {/*SIDEBAR (Favorites and Converter) */}
         <div className="w-full lg:w-[30%] space-y-6">
-          {/* FAVORITES  */}
-          <div className="bg-[#1e293b]/40 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/5 shadow-xl">
+          <div className="bg-white dark:bg-[#1e293b]/40 backdrop-blur-xl p-8 rounded-[2.5rem] border border-gray-200 dark:border-white/5 shadow-xl transition-colors">
             <div className="flex items-center gap-3 mb-6">
               <Star size={20} className="text-yellow-400 fill-yellow-400" />
-              <h3 className="font-bold text-white text-md uppercase">
+              <h3 className="font-bold text-gray-900 dark:text-white text-md uppercase">
                 Favorites
               </h3>
             </div>
@@ -152,7 +142,7 @@ export default function Dashboard({ coins }) {
                   .map((coin) => (
                     <div
                       key={coin.id}
-                      className="flex items-center justify-between p-4 bg-[#0f172a]/60 rounded-2xl border border-white/5"
+                      className="flex items-center justify-between p-4 bg-gray-50 dark:bg-[#0f172a]/60 rounded-2xl border border-gray-200 dark:border-white/5 transition-colors"
                     >
                       <div className="flex items-center gap-3">
                         <img
@@ -160,16 +150,15 @@ export default function Dashboard({ coins }) {
                           className="w-6 h-6 rounded-full"
                           alt=""
                         />
-                        <span className="font-bold text-xs text-white uppercase">
+                        <span className="font-bold text-xs text-gray-900 dark:text-white uppercase">
                           {coin.symbol}
                         </span>
                       </div>
                       <span
-                        className={`text-[10px] font-black ${
-                          coin.price_change_percentage_24h > 0
-                            ? "text-green-400"
-                            : "text-red-400"
-                        }`}
+                        className={`text-[10px] font-black ${coin.price_change_percentage_24h > 0
+                            ? "text-green-500 dark:text-green-400"
+                            : "text-red-500 dark:text-red-400"
+                          }`}
                       >
                         {coin.price_change_percentage_24h?.toFixed(1)}%
                       </span>
@@ -179,15 +168,13 @@ export default function Dashboard({ coins }) {
             )}
           </div>
 
-          {/* QUICK CONVERTER */}
-          <div className="bg-[#0f172a] p-8 rounded-[2.5rem] border border-white/5 shadow-2xl relative overflow-hidden">
+          <div className="bg-white dark:bg-[#0f172a] p-8 rounded-[2.5rem] border border-gray-200 dark:border-white/5 shadow-xl relative overflow-hidden transition-colors">
             <QuickConverter coins={coins} />
           </div>
         </div>
       </div>
 
-      {/* --- 3. PRICE ALERTS  --- */}
-      <div className="w-full bg-[#1e293b]/40 backdrop-blur-md p-6 rounded-xl border border-white/5 shadow-lg mt-4">
+      <div className="w-full bg-white dark:bg-[#1e293b]/40 backdrop-blur-md p-6 rounded-xl border border-gray-200 dark:border-white/5 shadow-lg mt-4 transition-colors">
         <div className="w-full">
           <PriceAlerts coins={coins} />
         </div>

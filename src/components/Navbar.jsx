@@ -17,22 +17,12 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="flex justify-between items-center p-4 bg-white dark:bg-[#1e293b] rounded-2xl shadow-sm border dark:border-gray-700 mb-6 transition-colors">
-
+    <nav className="flex justify-between items-center p-4 bg-white dark:bg-[#1e293b] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 mb-6 transition-colors duration-300">
       <div className="flex items-center gap-8">
         <Link to="/" className="flex items-center gap-2 text-2xl font-bold text-blue-500">
           <TrendingUp size={28} /> <span>CryptoDash</span>
         </Link>
-        {/* <div className="hidden sm:flex items-center gap-4">
-          <Link
-            to="/coins"
-            className="text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-semibold transition-colors"
-          >
-            Coins
-          </Link>
-        </div> */}
       </div>
-
 
       <div className="flex items-center gap-4">
         <button
@@ -50,11 +40,11 @@ export default function Navbar() {
           <div className="relative">
             <button
               onClick={() => setShowMenu(!showMenu)}
-              className="flex items-center gap-3 border-l pl-4 dark:border-gray-600 group"
+              className="flex items-center gap-3 border-l pl-4 border-gray-200 dark:border-gray-600 group"
             >
               <div className="text-right hidden sm:block">
                 <p className="text-sm font-bold leading-none text-gray-500 dark:text-white ">{user.name}</p>
-                <span className="text-[10px] bg-blue-500/10 text-blue-500 px-1.5 rounded uppercase font-bold mt-1 inline-block">
+                <span className="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 px-1.5 rounded uppercase font-bold mt-1 inline-block">
                   {user.role}
                 </span>
               </div>
@@ -64,7 +54,7 @@ export default function Navbar() {
             </button>
 
             {showMenu && (
-              <div className="absolute right-0 mt-3 w-48 bg-white dark:bg-[#1e293b] rounded-xl shadow-xl border dark:border-gray-700 z-50 overflow-hidden">
+              <div className="absolute right-0 mt-3 w-48 bg-white dark:bg-[#1e293b] rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 z-50 overflow-hidden">
                 <button
                   onClick={() => {
                     logout();

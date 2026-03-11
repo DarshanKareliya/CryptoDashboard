@@ -75,27 +75,27 @@ function QuickConverter({ coins }) {
   };
 
   return (
-    <div className="p-6 bg-[#1e293b] rounded-2xl border border-gray-800 shadow-sm max-w-md">
-      <h3 className="font-bold flex text-white items-center gap-2 mb-4">
-        <RefreshCw size={18} className="text-green-500" />
+    <div className="p-6 bg-white dark:bg-[#1e293b] rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm max-w-md transition-colors">
+      <h3 className="font-bold flex text-gray-900 dark:text-white items-center gap-2 mb-4 transition-colors">
+        <RefreshCw size={18} className="text-green-600 dark:text-green-500" />
         Quick Converter
       </h3>
 
       <div className="space-y-4">
-        <div className="bg-[#0f172a] rounded-xl p-4 border border-gray-700">
-          <label className="text-xs text-gray-400">Crypto</label>
+        <div className="bg-gray-50 dark:bg-[#0f172a] rounded-xl p-4 border border-gray-200 dark:border-gray-700 transition-colors">
+          <label className="text-xs text-gray-600 dark:text-gray-400">Crypto</label>
           <div className="flex gap-2 mt-2">
             <input
               type="number"
               value={cryptoAmount}
               onChange={handleCryptoInput}
               placeholder="0.00"
-              className="w-1/2 p-3 rounded-lg bg-[#1e293b] text-white border border-gray-700 focus:outline-none focus:border-green-500"
+              className="w-1/2 p-3 rounded-lg bg-white dark:bg-[#1e293b] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-green-500 dark:focus:border-green-500 transition-colors"
             />
             <select
               value={selectedCoin}
               onChange={handleCoinChange}
-              className="w-1/2 p-3 rounded-lg bg-[#1e293b] text-white border border-gray-700 cursor-pointer"
+              className="w-1/2 p-3 rounded-lg bg-white dark:bg-[#1e293b] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 cursor-pointer transition-colors"
             >
               {coins.map((coin) => (
                 <option key={coin.id} value={coin.id}>
@@ -106,20 +106,20 @@ function QuickConverter({ coins }) {
           </div>
         </div>
 
-        <div className="bg-[#0f172a] rounded-xl p-4 border border-gray-700">
-          <label className="text-xs text-gray-400">Currency</label>
+        <div className="bg-gray-50 dark:bg-[#0f172a] rounded-xl p-4 border border-gray-200 dark:border-gray-700 transition-colors">
+          <label className="text-xs text-gray-600 dark:text-gray-400">Currency</label>
           <div className="flex gap-2 mt-2">
             <input
               type="number"
               value={fiatAmount}
               onChange={handleFiatInput}
               placeholder="0.00"
-              className="w-1/2 p-3 rounded-lg bg-[#1e293b] text-white border border-gray-700 focus:outline-none focus:border-green-500"
+              className="w-1/2 p-3 rounded-lg bg-white dark:bg-[#1e293b] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-green-500 dark:focus:border-green-500 transition-colors"
             />
             <select
               value={selectedCurrency}
               onChange={handleCurrencyChange}
-              className="w-1/2 p-3 rounded-lg bg-[#1e293b] text-white border border-gray-700 cursor-pointer"
+              className="w-1/2 p-3 rounded-lg bg-white dark:bg-[#1e293b] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 cursor-pointer transition-colors"
             >
               {fiatCurrencies.map((cur) => (
                 <option key={cur} value={cur}>
@@ -132,9 +132,9 @@ function QuickConverter({ coins }) {
 
         {coinPrice && (
           <div className="flex justify-between items-center px-1">
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-600 dark:text-gray-400 transition-colors">
               1 {coins.find((c) => c.id === selectedCoin)?.symbol.toUpperCase()} ={" "}
-              <span className="text-green-400">
+              <span className="text-green-600 dark:text-green-400 font-medium">
                 {coinPrice.toLocaleString()} {selectedCurrency.toUpperCase()}
               </span>
             </p>

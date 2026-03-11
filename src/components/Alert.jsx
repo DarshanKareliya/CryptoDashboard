@@ -133,12 +133,12 @@ export default function Alert({ coins }) {
 
   if (!user) {
     return (
-      <div className="p-6 bg-[#1e293b] rounded-2xl border border-gray-800 shadow-sm">
-        <h3 className="font-bold flex text-white items-center gap-2 mb-4">
-          <Bell size={18} className="text-red-400" />
+      <div className="p-6 bg-white dark:bg-[#1e293b] rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm transition-colors">
+        <h3 className="font-bold flex text-gray-900 dark:text-white items-center gap-2 mb-4 transition-colors">
+          <Bell size={18} className="text-red-500 dark:text-red-400" />
           Price Alerts
         </h3>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-gray-500 dark:text-gray-400 transition-colors">
           Login to create and manage alerts.
         </p>
       </div>
@@ -147,9 +147,9 @@ export default function Alert({ coins }) {
 
   return (
     <>
-      <div className="p-6 bg-[#1e293b] rounded-2xl border border-gray-800 shadow-sm">
-        <h3 className="font-bold flex text-white items-center gap-2 mb-4">
-          <Bell size={18} className="text-red-400" />
+      <div className="p-6 bg-white dark:bg-[#1e293b] rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm transition-colors">
+        <h3 className="font-bold flex text-gray-900 dark:text-white items-center gap-2 mb-4 transition-colors">
+          <Bell size={18} className="text-red-500 dark:text-red-400" />
           Price Alerts
         </h3>
 
@@ -157,7 +157,7 @@ export default function Alert({ coins }) {
           <select
             value={selectedCoin}
             onChange={(e) => setSelectedCoin(e.target.value)}
-            className="w-full p-3 rounded-lg bg-[#0f172a] text-white border border-gray-700"
+            className="w-full p-3 rounded-lg bg-gray-50 dark:bg-[#0f172a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-red-500 dark:focus:border-red-500 transition-colors"
           >
             {availableCoins.map((coin) => (
               <option key={coin.id} value={coin.id}>
@@ -169,7 +169,7 @@ export default function Alert({ coins }) {
           <select
             value={selectedCurrency}
             onChange={(e) => setSelectedCurrency(e.target.value)}
-            className="w-full p-3 rounded-lg bg-[#0f172a] text-white border border-gray-700"
+            className="w-full p-3 rounded-lg bg-gray-50 dark:bg-[#0f172a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-red-500 dark:focus:border-red-500 transition-colors"
           >
             {fiatCurrencies.map((cur) => (
               <option key={cur} value={cur}>
@@ -183,13 +183,13 @@ export default function Alert({ coins }) {
             value={targetPrice}
             onChange={(e) => setTargetPrice(e.target.value)}
             placeholder="Enter target price"
-            className="w-full p-3 rounded-lg bg-[#0f172a] text-white border border-gray-700"
+            className="w-full p-3 rounded-lg bg-gray-50 dark:bg-[#0f172a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-red-500 dark:focus:border-red-500 transition-colors"
           />
 
           <select
             value={condition}
             onChange={(e) => setCondition(e.target.value)}
-            className="w-full p-3 rounded-lg bg-[#0f172a] text-white border border-gray-700"
+            className="w-full p-3 rounded-lg bg-gray-50 dark:bg-[#0f172a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-red-500 dark:focus:border-red-500 transition-colors"
           >
             <option value="above">Above</option>
             <option value="below">Below</option>
@@ -206,15 +206,15 @@ export default function Alert({ coins }) {
 
         <div className="mt-6 space-y-2">
           {alerts.length === 0 ? (
-            <p className="text-sm text-gray-500">No alerts created yet.</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 transition-colors">No alerts created yet.</p>
           ) : (
             alerts.map((alert) => (
               <div
                 key={alert.id}
-                className="bg-[#0f172a] border border-gray-700 rounded-lg p-3 flex justify-between items-center"
+                className="bg-gray-50 dark:bg-[#0f172a] border border-gray-200 dark:border-gray-700 rounded-lg p-3 flex justify-between items-center transition-colors"
               >
-                <div className="text-xs text-gray-300">
-                  <p className="font-bold">
+                <div className="text-xs text-gray-700 dark:text-gray-300 transition-colors">
+                  <p className="font-bold text-gray-900 dark:text-white">
                     {alert.coinName} ({alert.coinSymbol})
                   </p>
                   <p>
@@ -222,14 +222,14 @@ export default function Alert({ coins }) {
                     {alert.targetPrice} {alert.currency.toUpperCase()}
                   </p>
                   {alert.triggered && (
-                    <p className="text-red-400 mt-1">Triggered</p>
+                    <p className="text-red-500 dark:text-red-400 mt-1 font-semibold">Triggered</p>
                   )}
                 </div>
 
                 <button
                   type="button"
                   onClick={() => handleDeleteAlert(alert.id)}
-                  className="text-red-400 hover:text-red-300"
+                  className="text-red-500 hover:text-red-600 dark:text-red-400 dark:hover:text-red-300 transition-colors"
                 >
                   <Trash2 size={16} />
                 </button>

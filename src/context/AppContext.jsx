@@ -71,7 +71,7 @@ export const AppProvider = ({ children }) => {
             login,
             logout
         }}>
-            <div className={darkMode ? 'dark' : ''}>{children}</div>
+            <div className={`${darkMode ? 'dark' : ''} min-h-screen transition-colors duration-300`}>{children}</div>
         </AppContext.Provider>
     );
 };

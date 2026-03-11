@@ -37,7 +37,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0f172a] text-white p-8">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#0f172a] text-gray-900 dark:text-white p-8 transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
         <Navbar />
         <SearchBar />
