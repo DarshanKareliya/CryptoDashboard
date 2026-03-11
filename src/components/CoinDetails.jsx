@@ -80,7 +80,7 @@ export default function CoinDetails() {
     <div className="min-h-screen bg-[#0f172a] p-8 text-white">
       <div className="max-w-4xl mx-auto">
         <button
-          onClick={() => navigate("/coins")}
+          onClick={() => navigate("/")}
           className="mb-8 text-blue-500 hover:underline"
         >
           ← Back to Market
@@ -142,13 +142,21 @@ export default function CoinDetails() {
                   </p>
                 </div>
               </div>
-              <button 
-                onClick={() => user ? toggleWatchlist(id) : alert("Please login to add to watchlist!")}
+              <button
+                onClick={() =>
+                  user
+                    ? toggleWatchlist(id)
+                    : alert("Please login to add to watchlist!")
+                }
                 className="p-3 rounded-2xl bg-[#0f172a] border border-gray-700 hover:border-blue-500 transition-all"
               >
-                <Star 
-                  size={24} 
-                  className={isFavorite ? "fill-yellow-400 text-yellow-400" : "text-gray-500"} 
+                <Star
+                  size={24}
+                  className={
+                    isFavorite
+                      ? "fill-yellow-400 text-yellow-400"
+                      : "text-gray-500"
+                  }
                 />
               </button>
             </div>

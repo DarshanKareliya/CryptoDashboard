@@ -123,25 +123,19 @@ export default function Dashboard({ coins }) {
       <div className="flex flex-col lg:flex-row gap-8 items-start">
         {/*  MARKET TABLE */}
         <div className="w-full lg:w-[70%] space-y-6">
-          <div className="flex items-center gap-3 px-2">
-            {/* <LayoutDashboard size={22} className="text-blue-500" /> */}
-            <h2 className="text-2xl font-black text-white tracking-tight uppercase italic">
-              Market-Table
-            </h2>
-          </div>
           <div className="bg-[#1e293b]/20 rounded-[3rem] border border-white/5 p-6 shadow-2xl backdrop-blur-sm overflow-hidden">
             <MarketTable coins={coins} />
           </div>
         </div>
 
-        {/*SIDEBAR (Favorites + Converter) */}
+        {/*SIDEBAR (Favorites and Converter) */}
         <div className="w-full lg:w-[30%] space-y-6">
           {/* FAVORITES  */}
           <div className="bg-[#1e293b]/40 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/5 shadow-xl">
             <div className="flex items-center gap-3 mb-6">
               <Star size={20} className="text-yellow-400 fill-yellow-400" />
               <h3 className="font-bold text-white text-md uppercase">
-                Watchlist
+                Favorites
               </h3>
             </div>
 
@@ -187,12 +181,6 @@ export default function Dashboard({ coins }) {
 
           {/* QUICK CONVERTER */}
           <div className="bg-[#0f172a] p-8 rounded-[2.5rem] border border-white/5 shadow-2xl relative overflow-hidden">
-            <div className="flex items-center gap-3 mb-6">
-              <Zap size={20} className="text-blue-400 fill-blue-400/20" />
-              <h3 className="font-bold text-white text-md uppercase">
-                Quick Swap
-              </h3>
-            </div>
             <QuickConverter coins={coins} />
           </div>
         </div>
@@ -200,12 +188,6 @@ export default function Dashboard({ coins }) {
 
       {/* --- 3. PRICE ALERTS  --- */}
       <div className="w-full bg-[#1e293b]/40 backdrop-blur-md p-6 rounded-xl border border-white/5 shadow-lg mt-4">
-        <div className="flex items-center gap-2 mb-4">
-          <Bell size={18} className="text-red-400" />
-          <h3 className="font-black text-white text-2xl uppercase tracking-wider">
-            Active Alerts
-          </h3>
-        </div>
         <div className="w-full">
           <PriceAlerts coins={coins} />
         </div>
