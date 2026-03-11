@@ -19,7 +19,10 @@ export default function Navbar() {
   return (
     <nav className="flex justify-between items-center p-4 bg-white dark:bg-[#1e293b] rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 mb-6 transition-colors duration-300">
       <div className="flex items-center gap-8">
-        <Link to="/" className="flex items-center gap-2 text-2xl font-bold text-blue-500">
+        <Link
+          to="/"
+          className="flex items-center gap-2 text-2xl font-bold text-blue-500"
+        >
           <TrendingUp size={28} /> <span>CryptoDash</span>
         </Link>
       </div>
@@ -43,7 +46,9 @@ export default function Navbar() {
               className="flex items-center gap-3 border-l pl-4 border-gray-200 dark:border-gray-600 group"
             >
               <div className="text-right hidden sm:block">
-                <p className="text-sm font-bold leading-none text-gray-500 dark:text-white ">{user.name}</p>
+                <p className="text-sm font-bold leading-none text-gray-500 dark:text-white ">
+                  {user.name}
+                </p>
                 <span className="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 px-1.5 rounded uppercase font-bold mt-1 inline-block">
                   {user.role}
                 </span>
@@ -69,6 +74,7 @@ export default function Navbar() {
           </div>
         ) : (
           <button
+            data-testid="navbar-login-btn"
             onClick={handleLogin}
             className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-all"
           >
