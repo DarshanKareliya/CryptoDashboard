@@ -4,7 +4,10 @@ import axios from 'axios';
 export const AppContext = createContext();
 
 export const AppProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
+    const [user, setUser] = useState(() => {
+        const savedUser = localStorage.getItem("user");
+        return savedUser ? JSON.parse(savedUser) : null;
+    });
     const [darkMode, setDarkMode] = useState(true);
 
     const login = async (email, password) => {
@@ -22,7 +25,7 @@ export const AppProvider = ({ children }) => {
                 }
 
                 setUser(foundUser);
-                // localStorage.setItem("user", JSON.stringify(foundUser));
+                localStorage.setItem("user", JSON.stringify(foundUser));
                 return { success: true };
             }
             alert("Invalid email or password");
@@ -35,7 +38,7 @@ export const AppProvider = ({ children }) => {
 
     const logout = () => {
         setUser(null);
-        // localStorage.removeItem("user");
+        localStorage.removeItem("user");
     }
 
     const toggleWatchlist = async (coinId) => {
@@ -48,7 +51,7 @@ export const AppProvider = ({ children }) => {
 
         try {
             // PATCH updates only the watch_list field for that specific user ID
-            const response= await axios.patch(`http://localhost:3001/users/${user.id}`, {
+            const response = await axios.patch(`http://localhost:3001/users/${user.id}`, {
                 watch_list: updatedList
             });
             console.log(response.data)
@@ -61,7 +64,7 @@ export const AppProvider = ({ children }) => {
     return (
         <AppContext.Provider value={{
             user,
-            
+
             toggleWatchlist,
             darkMode,
             setDarkMode,
