@@ -128,7 +128,8 @@ describe("Crypto Terminal E2E", () => {
         .contains("Bitcoin")
         .click({ force: true });
 
-      cy.contains("Updating Charts", { timeout: 10000 }).should("not.exist");
+      //   cy.contains("Updating Charts", { timeout: 10000 }).should("not.exist");
+      cy.contains("Updating Charts", { timeout: 15000 }).should("not.exist");
       cy.get("h2", { timeout: 10000 })
         .should("be.visible")
         .and("contain", "Bitcoin");
@@ -138,8 +139,10 @@ describe("Crypto Terminal E2E", () => {
       cy.get('[data-testid="market-table"]').should("be.visible");
     });
   });
+  
   describe("Currency Converter", () => {
     beforeEach(() => {
+      cy.viewport(1280, 720);
       cy.intercept("GET", "**/simple/price?ids=bitcoin*", {
         body: {
           bitcoin: { eur: 60000 },

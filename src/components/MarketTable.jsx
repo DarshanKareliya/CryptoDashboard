@@ -77,6 +77,10 @@ const CoinRow = ({ coin, onCoinClick }) => {
 };
 
 export default function MarketTable({ coins, onCoinClick }) {
+   if (!coins)
+    return (
+      <div className="text-gray-900 dark:text-white p-4">Loading coins...</div>
+    );
   const [currentPage, setCurrentPage] = useState(1);
   const coinsPerPage = 10;
   const indexOfLastCoin = currentPage * coinsPerPage;
@@ -84,10 +88,6 @@ export default function MarketTable({ coins, onCoinClick }) {
   const currentCoins = coins.slice(indexOfFirstCoin, indexOfLastCoin);
   const totalPages = Math.ceil(coins.length / coinsPerPage);
 
-  if (!coins)
-    return (
-      <div className="text-gray-900 dark:text-white p-4">Loading coins...</div>
-    );
 
   return (
     <>
