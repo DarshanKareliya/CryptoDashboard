@@ -74,13 +74,18 @@ export default function CoinDetails() {
   }, [id, days]);
 
   if (!coin || !chartData)
-    return <div className="text-gray-900 dark:text-white p-10">Updating Charts for {id}...</div>;
+    return (
+      <div className="text-gray-900 dark:text-white p-10">
+        Updating Charts for {id}...
+      </div>
+    );
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#0f172a] p-8 text-gray-900 dark:text-white transition-colors duration-300">
       <div className="max-w-4xl mx-auto">
         <button
           onClick={() => navigate("/")}
+          data-testid="back-to-market-btn"
           className="mb-8 text-blue-600 dark:text-blue-500 hover:underline"
         >
           ← Back to Market
@@ -118,14 +123,18 @@ export default function CoinDetails() {
                   scales: {
                     x: {
                       grid: { display: false },
-                      ticks: { 
+                      ticks: {
                         maxTicksLimit: 8,
-                        color: darkMode ? "#9ca3af" : "#6b7280" 
+                        color: darkMode ? "#9ca3af" : "#6b7280",
                       },
                     },
-                    y: { 
-                      grid: { color: darkMode ? "rgba(255, 255, 255, 0.05)" : "rgba(0, 0, 0, 0.05)" },
-                      ticks: { color: darkMode ? "#9ca3af" : "#6b7280" }
+                    y: {
+                      grid: {
+                        color: darkMode
+                          ? "rgba(255, 255, 255, 0.05)"
+                          : "rgba(0, 0, 0, 0.05)",
+                      },
+                      ticks: { color: darkMode ? "#9ca3af" : "#6b7280" },
                     },
                   },
                 }}
@@ -170,7 +179,10 @@ export default function CoinDetails() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-gray-50 dark:bg-[#0f172a] p-4 rounded-2xl transition-colors border border-transparent dark:border-gray-800">
                 <p className="text-xs text-gray-500 uppercase">Current Price</p>
-                <p className="text-xl font-bold text-gray-900 dark:text-white">
+                <p
+                  data-testid="coin-details-price"
+                  className="text-xl font-bold text-gray-900 dark:text-white"
+                >
                   €{coin.market_data.current_price.eur.toLocaleString()}
                 </p>
               </div>
@@ -178,7 +190,12 @@ export default function CoinDetails() {
                 <p className="text-xs text-gray-500 uppercase">
                   Market Cap Rank
                 </p>
-                <p className="text-xl font-bold text-gray-900 dark:text-white">#{coin.market_cap_rank}</p>
+                <p
+                  data-testid="coin-rank"
+                  className="text-xl font-bold text-gray-900 dark:text-white"
+                >
+                  #{coin.market_cap_rank}
+                </p>
               </div>
               <div className="bg-gray-50 dark:bg-[#0f172a] p-4 rounded-2xl col-span-1 md:col-span-2 transition-colors border border-transparent dark:border-gray-800">
                 <p className="text-xs text-gray-500 uppercase">Description</p>

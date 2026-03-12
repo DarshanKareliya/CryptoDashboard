@@ -155,6 +155,7 @@ export default function Alert({ coins }) {
 
         <div className="space-y-3">
           <select
+            data-testid="alert-coin-select"
             value={selectedCoin}
             onChange={(e) => setSelectedCoin(e.target.value)}
             className="w-full p-3 rounded-lg bg-gray-50 dark:bg-[#0f172a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-red-500 dark:focus:border-red-500 transition-colors"
@@ -167,6 +168,7 @@ export default function Alert({ coins }) {
           </select>
 
           <select
+            data-testid="alert-currency-select"
             value={selectedCurrency}
             onChange={(e) => setSelectedCurrency(e.target.value)}
             className="w-full p-3 rounded-lg bg-gray-50 dark:bg-[#0f172a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-red-500 dark:focus:border-red-500 transition-colors"
@@ -179,6 +181,7 @@ export default function Alert({ coins }) {
           </select>
 
           <input
+            data-testid="alert-price-input"
             type="number"
             value={targetPrice}
             onChange={(e) => setTargetPrice(e.target.value)}
@@ -187,6 +190,7 @@ export default function Alert({ coins }) {
           />
 
           <select
+            data-testid="alert-condition-select"
             value={condition}
             onChange={(e) => setCondition(e.target.value)}
             className="w-full p-3 rounded-lg bg-gray-50 dark:bg-[#0f172a] text-gray-900 dark:text-white border border-gray-300 dark:border-gray-700 focus:outline-none focus:border-red-500 dark:focus:border-red-500 transition-colors"
@@ -196,6 +200,7 @@ export default function Alert({ coins }) {
           </select>
 
           <button
+            data-testid="create-alert-btn"
             type="button"
             onClick={handleCreateAlert}
             className="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-lg transition"
@@ -204,13 +209,16 @@ export default function Alert({ coins }) {
           </button>
         </div>
 
-        <div className="mt-6 space-y-2">
+        <div data-testid="active-alerts-list" className="mt-6 space-y-2">
           {alerts.length === 0 ? (
-            <p className="text-sm text-gray-500 dark:text-gray-400 transition-colors">No alerts created yet.</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 transition-colors">
+              No alerts created yet.
+            </p>
           ) : (
             alerts.map((alert) => (
               <div
                 key={alert.id}
+                data-testid={`alert-item-${alert.coinId}`}
                 className="bg-gray-50 dark:bg-[#0f172a] border border-gray-200 dark:border-gray-700 rounded-lg p-3 flex justify-between items-center transition-colors"
               >
                 <div className="text-xs text-gray-700 dark:text-gray-300 transition-colors">
@@ -222,7 +230,9 @@ export default function Alert({ coins }) {
                     {alert.targetPrice} {alert.currency.toUpperCase()}
                   </p>
                   {alert.triggered && (
-                    <p className="text-red-500 dark:text-red-400 mt-1 font-semibold">Triggered</p>
+                    <p className="text-red-500 dark:text-red-400 mt-1 font-semibold">
+                      Triggered
+                    </p>
                   )}
                 </div>
 

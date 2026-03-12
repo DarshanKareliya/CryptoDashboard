@@ -43,6 +43,7 @@ export default function Navbar() {
         {user ? (
           <div className="relative">
             <button
+              data-testid="user-menu-btn"
               onClick={() => setShowMenu(!showMenu)}
               className="flex items-center gap-3 border-l pl-4 border-gray-200 dark:border-gray-600 group"
             >
@@ -60,7 +61,7 @@ export default function Navbar() {
             </button>
 
             {showMenu && (
-              <div className="absolute right-0 mt-3 w-48 bg-white dark:bg-[#1e293b] rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 z-50 overflow-hidden">
+              <div data-testid="logout-btn" className="absolute right-0 mt-3 w-48 bg-white dark:bg-[#1e293b] rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 z-50 overflow-hidden">
                 <button
                   onClick={() => {
                     logout();

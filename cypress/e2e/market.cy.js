@@ -1,7 +1,10 @@
 describe("Crypto Terminal E2E", () => {
-  const DELAY = 1500;
+  const DELAY = 2000;
 
   beforeEach(() => {
+    cy.viewport(1280, 720);
+    cy.clearLocalStorage();
+    cy.clearCookies();
     cy.intercept("GET", "**/coins/markets*", {
       body: [
         {
@@ -72,16 +75,89 @@ describe("Crypto Terminal E2E", () => {
       cy.wait(DELAY);
     });
     it("should toggle the theme class on the main wrapper div", () => {
-      cy.get('div.min-h-screen').then(($div) => {
+      cy.get("div.min-h-screen").then(($div) => {
         const isDarkInitially = $div.hasClass("dark");
         cy.get('[data-testid="theme-toggle"]').click();
         cy.wait(DELAY);
         if (isDarkInitially) {
-          cy.get('[data-testid="app-wrapper"]').should("not.have.class", "dark");
+          cy.get('[data-testid="app-wrapper"]').should(
+            "not.have.class",
+            "dark"
+          );
         } else {
           cy.get('[data-testid="app-wrapper"]').should("have.class", "dark");
         }
       });
     });
+  });
+  describe("Authentication & Profile Management", () => {
+    it("should successfully log in and open the user profile menu", () => {
+      cy.window().then((win) => {
+        const stub = cy.stub(win, "prompt");
+        stub.onCall(0).returns("alex.rivera@example.com");
+        stub.onCall(1).returns("Password123!");
+      });
+
+      cy.get('[data-testid="navbar-login-btn"]').click();
+      cy.get("nav", { timeout: 10000 }).should("contain", "A");
+      cy.get('[data-testid="user-menu-btn"]').should("be.visible").click();
+      cy.get('[data-testid="logout-btn"]').should("be.visible");
+      cy.wait(DELAY);
+    });
+
+    it("should logout and return to the guest state", () => {
+      cy.window().then((win) => {
+        const stub = cy.stub(win, "prompt");
+        stub.onCall(0).returns("alex.rivera@example.com");
+        stub.onCall(1).returns("Password123!");
+      });
+
+      cy.get('[data-testid="navbar-login-btn"]').click();
+      cy.get("nav", { timeout: 10000 }).should("contain", "A");
+      cy.get('[data-testid="user-menu-btn"]').click();
+      cy.get('[data-testid="logout-btn"]').click();
+      cy.get('[data-testid="navbar-login-btn"]').should("be.visible");
+      cy.wait(DELAY);
     });
   });
+  describe("Navigation & Coin Details", () => {
+    it("should navigate to the details page and wait for charts to load", () => {
+      cy.intercept("GET", "**/coins/bitcoin").as("getCoinDetail");
+      cy.intercept("GET", "**/market_chart*").as("getChartData");
+      cy.get('[data-testid="market-table"]').contains("Bitcoin").click();
+
+      cy.wait("@getCoinDetail");
+      cy.wait("@getChartData");
+
+      cy.get("h2", { timeout: 15000 })
+        .should("be.visible")
+        .and("contain", "Bitcoin");
+
+      cy.get('[data-testid="coin-rank"]')
+        .should("be.visible")
+        .and("contain", "#1");
+
+      cy.contains("← Back to Market").click();
+      cy.get('[data-testid="market-table"]').should("be.visible");
+    });
+  });
+  describe("Theme & UI States", () => {
+    it("should toggle between dark and light mode", () => {
+      cy.get('[data-testid="app-wrapper"]').should("have.class", "dark");
+      cy.get('[data-testid="theme-toggle"]').click();
+      cy.get('[data-testid="app-wrapper"]').should("not.have.class", "dark");
+      cy.get('[data-testid="theme-toggle"]').click();
+      cy.get('[data-testid="app-wrapper"]').should("have.class", "dark");
+
+      cy.wait(DELAY);
+    });
+
+    it("should remain functional on mobile viewport", () => {
+      cy.viewport("iphone-x");
+      cy.get('[data-testid="app-wrapper"]').should("be.visible");
+      cy.get("button").contains(/Login/i).should("be.visible");
+      cy.get('[data-testid="converter-component"]').should("be.visible");
+      cy.wait(DELAY);
+    });
+  });
+});
