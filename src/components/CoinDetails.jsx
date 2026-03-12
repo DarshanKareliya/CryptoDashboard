@@ -75,11 +75,8 @@ export default function CoinDetails() {
 
   if (!coin || !chartData)
     return (
-<<<<<<< HEAD
-      <div className="text-gray-900 dark:text-white p-10">
-=======
       <div data-testid="loading-state" className="text-gray-900 dark:text-white p-10">
->>>>>>> df346885f902e1b96cbaa1e6620594631e2490d7
+
         Updating Charts for {id}...
       </div>
     );
@@ -90,7 +87,6 @@ export default function CoinDetails() {
         <button
           data-testid="back-button"
           onClick={() => navigate("/")}
-          data-testid="back-to-market-btn"
           className="mb-8 text-blue-600 dark:text-blue-500 hover:underline"
         >
           ← Back to Market
@@ -190,14 +186,8 @@ export default function CoinDetails() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-gray-50 dark:bg-[#0f172a] p-4 rounded-2xl transition-colors border border-transparent dark:border-gray-800">
                 <p className="text-xs text-gray-500 uppercase">Current Price</p>
-<<<<<<< HEAD
-                <p
-                  data-testid="coin-details-price"
-                  className="text-xl font-bold text-gray-900 dark:text-white"
-                >
-=======
+                
                 <p data-testid="current-price" className="text-xl font-bold text-gray-900 dark:text-white">
->>>>>>> df346885f902e1b96cbaa1e6620594631e2490d7
                   €{coin.market_data.current_price.eur.toLocaleString()}
                 </p>
               </div>
@@ -205,14 +195,8 @@ export default function CoinDetails() {
                 <p className="text-xs text-gray-500 uppercase">
                   Market Cap Rank
                 </p>
-<<<<<<< HEAD
-                <p
-                  data-testid="coin-rank"
-                  className="text-xl font-bold text-gray-900 dark:text-white"
-                >
-=======
+               
                 <p data-testid="market-cap-rank" className="text-xl font-bold text-gray-900 dark:text-white">
->>>>>>> df346885f902e1b96cbaa1e6620594631e2490d7
                   #{coin.market_cap_rank}
                 </p>
               </div>

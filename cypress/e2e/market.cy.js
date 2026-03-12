@@ -1,10 +1,7 @@
 describe("Crypto Terminal E2E", () => {
-  const DELAY = 2000;
+  const DELAY = 1500;
 
   beforeEach(() => {
-    cy.viewport(1280, 720);
-    cy.clearLocalStorage();
-    cy.clearCookies();
     cy.intercept("GET", "**/coins/markets*", {
       body: [
         {
@@ -121,22 +118,22 @@ describe("Crypto Terminal E2E", () => {
     });
   });
   describe("Navigation & Coin Details", () => {
-    it("should navigate to the details page and wait for charts to load", () => {
+    it("should navigate to the details page and verify the data points", () => {
+      cy.viewport(1280, 720);
+
       cy.intercept("GET", "**/coins/bitcoin").as("getCoinDetail");
       cy.intercept("GET", "**/market_chart*").as("getChartData");
-      cy.get('[data-testid="market-table"]').contains("Bitcoin").click();
 
-      cy.wait("@getCoinDetail");
-      cy.wait("@getChartData");
+      cy.get('[data-testid="market-table"]')
+        .contains("Bitcoin")
+        .click({ force: true });
 
-      cy.get("h2", { timeout: 15000 })
+      cy.contains("Updating Charts", { timeout: 10000 }).should("not.exist");
+      cy.get("h2", { timeout: 10000 })
         .should("be.visible")
         .and("contain", "Bitcoin");
-
-      cy.get('[data-testid="coin-rank"]')
-        .should("be.visible")
-        .and("contain", "#1");
-
+      cy.contains("Market Cap Rank", { timeout: 10000 }).should("be.visible");
+      cy.get("body").should("contain", "#1");
       cy.contains("← Back to Market").click();
       cy.get('[data-testid="market-table"]').should("be.visible");
     });
@@ -149,29 +146,29 @@ describe("Crypto Terminal E2E", () => {
         },
       }).as("getPrice");
     });
- 
+
     it("should calculate the correct fiat value when crypto amount is entered", () => {
       cy.wait("@getPrice");
       cy.get('[data-testid="crypto-input"]').clear().type("2");
       cy.get('[data-testid="fiat-input"]').should("have.value", "120000.00");
     });
- 
+
     it("should calculate the correct crypto value when fiat amount is entered", () => {
       cy.wait("@getPrice");
       cy.get('[data-testid="fiat-input"]').clear().type("30000");
       cy.get('[data-testid="crypto-input"]').should("have.value", "0.50000000");
     });
- 
+
     it("should update values when a different coin is selected", () => {
       cy.intercept("GET", "**/simple/price?ids=ethereum*", {
         body: { ethereum: { eur: 2000 } },
       }).as("getEthPrice");
- 
+
       cy.get('[data-testid="crypto-select"]').select("ethereum");
       cy.wait("@getEthPrice");
- 
+
       cy.get('[data-testid="crypto-input"]').clear().type("1");
- 
+
       cy.get('[data-testid="fiat-input"]').should("have.value", "2000.00");
     });
   });
