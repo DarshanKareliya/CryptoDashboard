@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext } from "react";
-import { X, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { AppContext } from "../context/AppContext";
@@ -75,7 +75,11 @@ export default function CoinDetails() {
 
   if (!coin || !chartData)
     return (
+<<<<<<< HEAD
       <div className="text-gray-900 dark:text-white p-10">
+=======
+      <div data-testid="loading-state" className="text-gray-900 dark:text-white p-10">
+>>>>>>> df346885f902e1b96cbaa1e6620594631e2490d7
         Updating Charts for {id}...
       </div>
     );
@@ -84,6 +88,7 @@ export default function CoinDetails() {
     <div className="min-h-screen bg-gray-50 dark:bg-[#0f172a] p-8 text-gray-900 dark:text-white transition-colors duration-300">
       <div className="max-w-4xl mx-auto">
         <button
+          data-testid="back-button"
           onClick={() => navigate("/")}
           data-testid="back-to-market-btn"
           className="mb-8 text-blue-600 dark:text-blue-500 hover:underline"
@@ -102,6 +107,7 @@ export default function CoinDetails() {
                 ].map((btn) => (
                   <button
                     key={btn.value}
+                    data-testid={`range-btn-${btn.label}`}
                     onClick={() => setDays(btn.value)}
                     className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       days === btn.value
@@ -114,7 +120,7 @@ export default function CoinDetails() {
                 ))}
               </div>
             </div>
-            <div className="h-75">
+            <div className="h-75" data-testid="chart-container">
               <Line
                 data={chartData}
                 options={{
@@ -149,15 +155,19 @@ export default function CoinDetails() {
                   src={coin.image.large}
                   className="w-16 h-16"
                   alt={coin.name}
+                  data-testid="coin-image"
                 />
                 <div>
-                  <h2 className="text-3xl font-bold">{coin.name}</h2>
-                  <p className="text-gray-500 dark:text-gray-400 uppercase font-mono">
+                  <h2 data-testid="coin-name" className="text-3xl font-bold">
+                    {coin.name}
+                  </h2>
+                  <p data-testid="coin-symbol" className="text-gray-500 dark:text-gray-400 uppercase font-mono">
                     {coin.symbol}
                   </p>
                 </div>
               </div>
               <button
+                data-testid="watchlist-btn"
                 onClick={() =>
                   user
                     ? toggleWatchlist(id)
@@ -167,6 +177,7 @@ export default function CoinDetails() {
               >
                 <Star
                   size={24}
+                  data-testid="star-icon"
                   className={
                     isFavorite
                       ? "fill-yellow-400 text-yellow-400"
@@ -179,10 +190,14 @@ export default function CoinDetails() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-gray-50 dark:bg-[#0f172a] p-4 rounded-2xl transition-colors border border-transparent dark:border-gray-800">
                 <p className="text-xs text-gray-500 uppercase">Current Price</p>
+<<<<<<< HEAD
                 <p
                   data-testid="coin-details-price"
                   className="text-xl font-bold text-gray-900 dark:text-white"
                 >
+=======
+                <p data-testid="current-price" className="text-xl font-bold text-gray-900 dark:text-white">
+>>>>>>> df346885f902e1b96cbaa1e6620594631e2490d7
                   €{coin.market_data.current_price.eur.toLocaleString()}
                 </p>
               </div>
@@ -190,16 +205,21 @@ export default function CoinDetails() {
                 <p className="text-xs text-gray-500 uppercase">
                   Market Cap Rank
                 </p>
+<<<<<<< HEAD
                 <p
                   data-testid="coin-rank"
                   className="text-xl font-bold text-gray-900 dark:text-white"
                 >
+=======
+                <p data-testid="market-cap-rank" className="text-xl font-bold text-gray-900 dark:text-white">
+>>>>>>> df346885f902e1b96cbaa1e6620594631e2490d7
                   #{coin.market_cap_rank}
                 </p>
               </div>
               <div className="bg-gray-50 dark:bg-[#0f172a] p-4 rounded-2xl col-span-1 md:col-span-2 transition-colors border border-transparent dark:border-gray-800">
                 <p className="text-xs text-gray-500 uppercase">Description</p>
                 <p
+                  data-testid="coin-description"
                   className="text-gray-700 dark:text-gray-400 text-sm mt-2 leading-relaxed"
                   dangerouslySetInnerHTML={{
                     __html: coin.description.en.split(". ")[0] + ".",
