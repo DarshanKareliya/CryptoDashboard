@@ -141,6 +141,40 @@ describe("Crypto Terminal E2E", () => {
       cy.get('[data-testid="market-table"]').should("be.visible");
     });
   });
+  describe("Currency Converter", () => {
+    beforeEach(() => {
+      cy.intercept("GET", "**/simple/price?ids=bitcoin*", {
+        body: {
+          bitcoin: { eur: 60000 },
+        },
+      }).as("getPrice");
+    });
+ 
+    it("should calculate the correct fiat value when crypto amount is entered", () => {
+      cy.wait("@getPrice");
+      cy.get('[data-testid="crypto-input"]').clear().type("2");
+      cy.get('[data-testid="fiat-input"]').should("have.value", "120000.00");
+    });
+ 
+    it("should calculate the correct crypto value when fiat amount is entered", () => {
+      cy.wait("@getPrice");
+      cy.get('[data-testid="fiat-input"]').clear().type("30000");
+      cy.get('[data-testid="crypto-input"]').should("have.value", "0.50000000");
+    });
+ 
+    it("should update values when a different coin is selected", () => {
+      cy.intercept("GET", "**/simple/price?ids=ethereum*", {
+        body: { ethereum: { eur: 2000 } },
+      }).as("getEthPrice");
+ 
+      cy.get('[data-testid="crypto-select"]').select("ethereum");
+      cy.wait("@getEthPrice");
+ 
+      cy.get('[data-testid="crypto-input"]').clear().type("1");
+ 
+      cy.get('[data-testid="fiat-input"]').should("have.value", "2000.00");
+    });
+  });
   describe("Theme & UI States", () => {
     it("should toggle between dark and light mode", () => {
       cy.get('[data-testid="app-wrapper"]').should("have.class", "dark");
