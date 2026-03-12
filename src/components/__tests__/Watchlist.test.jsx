@@ -1,10 +1,10 @@
-import React from "react";
+
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import Watchlist from "../Watchlist";
 import { AppContext } from "../../context/AppContext";
 
-// Mock coin data to pass as props
+
 const mockCoins = [
   {
     id: "bitcoin",
@@ -30,47 +30,51 @@ describe("Watchlist Component", () => {
   };
 
   it("renders login prompt when user is not authenticated", () => {
-    renderWatchlist(null); // Passing null for the user
-
-    // Assert that the header is there
-    expect(screen.getByText("Favourites")).toBeInTheDocument();
+    renderWatchlist(null); 
     
-    // Assert the login prompt is displayed
-    expect(screen.getByText("Login to view your Favourites.")).toBeInTheDocument();
+    
+    expect(screen.getByTestId("guest-watchlist-msg")).toBeInTheDocument();
+    expect(screen.getByTestId("guest-watchlist-msg")).toHaveTextContent("Login to view your Favourites.");
   });
 
   it("renders empty state message when user is authenticated but has no favourites", () => {
     const mockUser = { id: 1, watch_list: [] };
     renderWatchlist(mockUser);
 
-    expect(screen.getByText("Favourites")).toBeInTheDocument();
-    expect(screen.getByText("No coins in Favourites.")).toBeInTheDocument();
+    expect(screen.getByTestId("watchlist-container")).toBeInTheDocument();
+    expect(screen.getByTestId("empty-watchlist-msg")).toBeInTheDocument();
+    expect(screen.getByTestId("empty-watchlist-msg")).toHaveTextContent("No coins in Favourites.");
   });
 
   it("renders favourite coins correctly when user has items in their watchlist", () => {
     const mockUser = { id: 1, watch_list: ["bitcoin", "ethereum"] };
     renderWatchlist(mockUser);
 
-    // Verify Bitcoin renders correctly
-    expect(screen.getByText("Bitcoin")).toBeInTheDocument();
-    expect(screen.getByText("€50,000")).toBeInTheDocument(); // Checks locale string formatting
+   
+    const btcItem = screen.getByTestId("watchlist-item-bitcoin");
+    expect(btcItem).toBeInTheDocument();
+    expect(btcItem).toHaveTextContent("Bitcoin");
+    expect(btcItem).toHaveTextContent("€50,000"); 
     expect(screen.getByAltText("Bitcoin")).toHaveAttribute("src", "bitcoin.png");
 
-    // Verify Ethereum renders correctly
-    expect(screen.getByText("Ethereum")).toBeInTheDocument();
-    expect(screen.getByText("€3,000")).toBeInTheDocument();
+    
+    const ethItem = screen.getByTestId("watchlist-item-ethereum");
+    expect(ethItem).toBeInTheDocument();
+    expect(ethItem).toHaveTextContent("Ethereum");
+    expect(ethItem).toHaveTextContent("€3,000");
     expect(screen.getByAltText("Ethereum")).toHaveAttribute("src", "ethereum.png");
   });
 
   it("handles missing coin data gracefully (displays loading state for unknown coins)", () => {
-    // User has 'dogecoin' in watchlist, but we didn't provide it in mockCoins
+    
     const mockUser = { id: 1, watch_list: ["dogecoin"] };
     renderWatchlist(mockUser);
 
-    // Should render the raw ID as a fallback for the name
-    expect(screen.getByText("dogecoin")).toBeInTheDocument();
+    const dogeItem = screen.getByTestId("watchlist-item-dogecoin");
+    expect(dogeItem).toBeInTheDocument();
 
-    // Should display "Loading..." instead of crashing on current_price
-    expect(screen.getByText("Loading...")).toBeInTheDocument();
+    
+    expect(dogeItem).toHaveTextContent("dogecoin");
+    expect(dogeItem).toHaveTextContent("Loading...");
   });
 });

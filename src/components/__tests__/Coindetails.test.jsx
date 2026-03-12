@@ -1,4 +1,4 @@
-import React from "react";
+
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import CoinDetails from "../CoinDetails";
@@ -6,10 +6,10 @@ import { AppContext } from "../../context/AppContext";
 import { MemoryRouter } from "react-router-dom";
 import axios from "axios";
 
-// Mock axios
+
 jest.mock("axios");
 
-// Mock react-router-dom
+
 const mockNavigate = jest.fn();
 jest.mock("react-router-dom", () => ({
   ...jest.requireActual("react-router-dom"),
@@ -17,7 +17,7 @@ jest.mock("react-router-dom", () => ({
   useNavigate: () => mockNavigate,
 }));
 
-// Mock chart.js so the Canvas doesn't break in JSDOM
+
 jest.mock("react-chartjs-2", () => ({
   Line: () => <div data-testid="mock-line-chart">Chart Rendered</div>,
 }));
@@ -48,7 +48,7 @@ describe("CoinDetails Component", () => {
     jest.clearAllMocks();
     window.alert = jest.fn();
     
-    // Set default axios resolves
+  
     axios.get.mockImplementation((url) => {
       if (url.includes("/market_chart")) {
         return Promise.resolve({ data: mockChartData });
@@ -79,12 +79,11 @@ describe("CoinDetails Component", () => {
   it("fetches and renders coin details and chart correctly", async () => {
     renderComponent();
 
-    // Wait for the main UI to render instead of the loading state
     await waitFor(() => {
       expect(screen.queryByTestId("loading-state")).not.toBeInTheDocument();
     });
 
-    // Check Coin Data
+    
     expect(screen.getByTestId("coin-name")).toHaveTextContent("Bitcoin");
     expect(screen.getByTestId("coin-symbol")).toHaveTextContent("btc");
     expect(screen.getByTestId("current-price")).toHaveTextContent("€50,000");
@@ -92,11 +91,15 @@ describe("CoinDetails Component", () => {
     expect(screen.getByTestId("coin-description")).toHaveTextContent(
       "Bitcoin is a cryptocurrency."
     );
+    
+   
+    expect(screen.getByTestId("coin-image")).toHaveAttribute("src", "http://image.url");
 
-    // Check Chart Rendered
+   
+    expect(screen.getByTestId("chart-container")).toBeInTheDocument();
     expect(screen.getByTestId("mock-line-chart")).toBeInTheDocument();
     
-    // Check initial API calls
+    
     expect(axios.get).toHaveBeenCalledTimes(2);
     expect(axios.get).toHaveBeenCalledWith("https://api.coingecko.com/api/v3/coins/bitcoin");
   });
@@ -109,14 +112,19 @@ describe("CoinDetails Component", () => {
     expect(mockNavigate).toHaveBeenCalledWith("/");
   });
 
-  it("changes chart time range when period buttons are clicked", async () => {
+  it("renders all time range buttons and changes chart time range when clicked", async () => {
     renderComponent();
     await waitFor(() => screen.getByTestId("range-btn-1M"));
 
-    // Click 1 Month button
+
+    expect(screen.getByTestId("range-btn-1D")).toBeInTheDocument();
+    expect(screen.getByTestId("range-btn-7D")).toBeInTheDocument();
+    expect(screen.getByTestId("range-btn-1M")).toBeInTheDocument();
+
+    
     fireEvent.click(screen.getByTestId("range-btn-1M"));
 
-    // Expect axios to be called again with days=30
+   
     await waitFor(() => {
       expect(axios.get).toHaveBeenCalledWith(
         "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=eur&days=30"

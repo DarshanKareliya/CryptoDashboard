@@ -4,12 +4,11 @@ import "@testing-library/jest-dom";
 import Dashboard from "../Dashboard";
 import { AppContext } from "../../context/AppContext";
 
-// Mock Child Components
+
 jest.mock("../MarketTable", () => () => <div data-testid="market-table-mock">Market Table Mock</div>);
 jest.mock("../QuickConverter", () => () => <div data-testid="quick-converter-mock">Quick Converter Mock</div>);
 jest.mock("../Alert", () => () => <div data-testid="price-alerts-mock">Price Alerts Mock</div>);
 
-// Mock Recharts ResponsiveContainer to prevent layout calculation errors in JSDOM
 jest.mock("recharts", () => {
   const OriginalRecharts = jest.requireActual("recharts");
   return {
